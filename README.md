@@ -27,8 +27,8 @@ Roles are conceptual prompt roles for subagent sessions — the skill works with
 Every Worker created below the COO must be approved first:
 
 1. The requester (Director or Worker) writes a staffing request under `<ARTIFACT_ROOT>/hr/requests/`.
-2. It follows up with the HR Director session (`<HR_DIRECTOR_SESSION_ID>`) and waits for the decision instead of spawning.
-3. The HR Director analyzes current company state — plan, wave manifests, handoffs, `hr/WORKFORCE.md`, `hr/DECISIONS.md` — and replies:
+2. It follows up with the HR Director session (`<HR_DIRECTOR_SESSION_ID>`) and waits instead of spawning — reading the authoritative decision directly from `<ARTIFACT_ROOT>/hr/decisions/<request-id>.md` (bounded wait; the COO does not relay decision text, at most a pointer to the file).
+3. The HR Director analyzes current company state — plan, wave manifests, handoffs, `hr/WORKFORCE.md`, `hr/DECISIONS.md` — writes the complete decision file first, updates the ledger and decision log, and then notifies:
    - `APPROVED` — spawn the Worker as proposed, or with HR-adjusted objective/scope (binding);
    - `REVISE` — broaden, narrow, change, merge, or split the job, then resubmit; do not spawn yet;
    - `REJECTED` — do not spawn; do the work yourself, reuse the named existing agent, or report blocked.
