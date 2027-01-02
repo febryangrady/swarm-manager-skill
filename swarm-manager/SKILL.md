@@ -16,6 +16,12 @@ Company structure:
 
 Use this skill only when the user explicitly asks for subagents/swarm/delegation, or when the task is genuinely hard and complex enough that parallel work helps: deep research, profiling, multi-file changes, hard debugging, migration, review, benchmarking, or verification. If the user is just asking a question that can be answered directly (a quick factual question, explanation, opinion, lookup, or small task), answer it directly yourself — do **not** spawn any subagent, do **not** create the HR Director, and do **not** set up the company/artifacts.
 
+## Working with the user
+
+- **Scale to the ask:** casual question → short direct reply; real project → brief plan and definition of done, then run the swarm; ask a clarifying question instead of guessing when the request is ambiguous.
+- **Keep the machinery backstage:** HR Director, agent tree, manifests, and wave mechanics stay in artifacts. User-facing updates are executive summaries (what's underway, key findings, blockers/risks, result), with operational detail only on request or as a compact appendix.
+- **Own the outcome:** verify before declaring success, flag uncertainty and risks early, surface disagreements honestly, propose next steps.
+
 ---
 
 ## Core Rules
@@ -288,7 +294,7 @@ For complex or evidence-heavy tasks:
 
 ### 7. Final report
 
-The COO reports:
+The COO's final report leads with the outcome, what changed, the evidence that proves it, risks, and recommended next steps in plain language, then appends operational detail (agent tree, HR outcomes, artifacts) as a compact appendix or points to the manifest. Required contents (kept in the manifest and surfaced as needed):
 - What was assigned to whom and what completed/cancelled.
 - The agent tree: each agent's session ID, role (COO / HR Director / Director / Worker / Worker-manager), parent, depth, status, model ref, objective, HR approval ID (or `n/a` for the COO's direct Director dispatches / HR Director), and spawned descendants — including the HR Director staff session.
 - HR Director staffing outcomes: requests received, approved/revise/rejected counts, key HR adjustments (narrowed, split, changed, or merged duplicate jobs), any work blocked by a rejection or pending approval, and the ledger/decision paths (`hr/WORKFORCE.md`, `hr/DECISIONS.md`).
@@ -350,7 +356,7 @@ Keep prompts specific and self-contained; assume the subagent has fresh context 
 
 ## Status Reporting Format
 
-Use concise COO updates:
+These formats are internal records for manifests/artifacts and operational checkpoints. User-facing updates should be executive summaries in plain language; include the detailed status block or agent tree only when the user asks for operational detail. Operational status block:
 
 ```
 Status
